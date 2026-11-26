@@ -13,12 +13,6 @@ namespace Add {
     }
 }
 
-namespace Wrong {
-    template<typename T>
-    T addTemplate(T a, T b) {
-        return a;
-    }
-}
 
 #include <random>
 namespace randAdd {
