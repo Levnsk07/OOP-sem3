@@ -15,7 +15,6 @@ target_link_libraries(WordProcessor PRIVATE my_add_lib)
 if(BUILD_TESTS)
 
     message(STATUS "Сборка тестов включена")
-    enable_testing()
     add_subdirectory(test)
 
 endif ()

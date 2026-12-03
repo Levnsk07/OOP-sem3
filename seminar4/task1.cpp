@@ -77,7 +77,7 @@ int main(int argc, char *argv[]) {
 
 
     // ======       HW      ============
-    std::cout << "Бинарная операция " << std::accumulate(vec1.begin(), vec1.end(), 0,
+    std::cout << "Бинарная операция " << std::accumulate(vec1.begin(), vec1.end(), 0, // первый аргумент - зафиксированное значение, второй двигается по массиву данных
                                                          [](int a, int b)-> int { return b % 2 == 0 ? a + b : a - b; }
     ) << std::endl;
 

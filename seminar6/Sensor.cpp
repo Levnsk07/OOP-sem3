@@ -2,9 +2,9 @@
 #include <vector>
 
 class Sensor {
+private:
     const int factoryID;
     const int boxID;
-
 
     // int factoryID;
     // int boxID;
@@ -14,18 +14,16 @@ class Sensor {
 
 public:
     Sensor(int factoryID, int boxID, int currentTemp) : factoryID(factoryID), boxID(boxID) {
-        // this->factoryID = factoryID;
-        // this->boxID = boxID;
 
         if (-273 <= currentTemp && currentTemp <= 1000) {
             this->currentTemp = currentTemp;
             counter = 0;
             queueTemp[counter++] = currentTemp;
         } else {
+            throw std::out_of_range("temp out of range (-273 : 1000)");
         }
     }
 
-public:
     void setCurrentTemp(int currentTemp) {
         this->currentTemp = currentTemp;
 

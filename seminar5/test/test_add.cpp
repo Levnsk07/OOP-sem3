@@ -1,16 +1,39 @@
-
+#include <iostream>
+#include <ostream>
 
 #include "Add.h"
 #include <gtest/gtest.h>
 
-#include "../addLib/Add.h"
 
 TEST(add, add) {
-    ASSERT_EQ(Add::addTemplate(1, 1), 2);
+    int result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 2);
+
+    result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 3);
 }
+
 TEST(add, add_wrong) {
-    ASSERT_EQ(Add::addTemplate(1, 1), 2);
+    int result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 3);
+
+    result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 3);
 }
+TEST(add, add_wrong_exp) {
+    int result = Add::addTemplate(1, 1);
+    EXPECT_EQ(result, 3);
+
+    std::cout << "Going to Distance" << std::endl;
+    result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 3);
+
+}
+
 TEST(add, add_random) {
-    EXPECT_GT (randAdd::addTemplate(1), 0);
+    int result = randAdd::addTemplate(1);
+    EXPECT_GT(result, 0);
+
+    result = Add::addTemplate(1, 1);
+    ASSERT_EQ(result, 3);
 }
